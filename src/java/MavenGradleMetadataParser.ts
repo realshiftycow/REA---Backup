@@ -480,6 +480,8 @@ const parseGradleDependency = <
     false,
   );
   const excludes = gradleObjects(record.excludes, "excludes");
+  const attributes = gradleObject(record.attributes, "dependency.attributes");
+  const category = gradleText(attributes?.["org.gradle.category"]);
   return {
     group_id,
     artifact_id,
@@ -499,6 +501,7 @@ const parseGradleDependency = <
     variant,
     bom_import: false,
     platform,
+    ...(category === null ? {} : { requested_category: category }),
   };
 };
 
