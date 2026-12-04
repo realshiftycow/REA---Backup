@@ -61,6 +61,12 @@ export const PROVIDER_CAPABILITY_CONFORMANCE: Readonly<
       "tests/boundary/mcp/dwarfUnitsMcp.test.ts",
     ],
   },
+  autoitAutohotkey: {
+    cases: [
+      "tests/acceptance/autoitAutohotkeyCli.test.ts",
+      "tests/boundary/mcp/autoitAutohotkeyMcp.test.ts",
+    ],
+  },
   electronActiveObservation: {
     cases: ["tests/acceptance/applications/electronBlankPathCli.test.ts"],
   },

@@ -80,6 +80,11 @@ export const documentationSections = [
         route: "/dwarf-units",
       },
       {
+        text: "AutoIt and AutoHotkey executables",
+        source: "guides/native/autoit-autohotkey.md",
+        route: "/autoit-autohotkey",
+      },
+      {
         text: "Offline binary diagnostics",
         source: "guides/native/binary-diagnostics.md",
         route: "/binary-diagnostics",
