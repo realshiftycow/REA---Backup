@@ -51,6 +51,7 @@ import { createReleaseExposureService } from "./releaseExposure.js";
 import { createPythonPycService } from "./pythonPyc.js";
 import { createDebPackageService } from "./debPackage.js";
 import { createNugetNupkgService } from "./nugetNupkg.js";
+import { createSquirrelPackageService } from "./squirrelPackage.js";
 import { createVsixPackageService } from "./vsixPackage.js";
 import { createOciImageLayoutService } from "./ociImageLayout.js";
 import { createYaraMatchesService } from "./yara.js";
@@ -124,6 +125,7 @@ import type { RustBinaryService } from "../application/rust/RustBinaryService.js
 import type { PythonPycService } from "../application/python/PythonPycService.js";
 import type { DebPackageService } from "../application/deb/DebPackageService.js";
 import type { NugetNupkgService } from "../application/nuget/NugetNupkgService.js";
+import type { SquirrelPackageService } from "../application/squirrel/SquirrelPackageService.js";
 import type { VsixPackageService } from "../application/vsix/VsixPackageService.js";
 import type { OciImageLayoutService } from "../application/oci/OciImageLayoutService.js";
 import type { YaraMatchesService } from "../application/yara/YaraMatchesService.js";
@@ -165,6 +167,7 @@ export interface CapabilityServiceOptions {
   readonly pythonPyc?: PythonPycService;
   readonly debPackage?: DebPackageService;
   readonly nugetNupkg?: NugetNupkgService;
+  readonly squirrelPackage?: SquirrelPackageService;
   readonly vsixPackage?: VsixPackageService;
   readonly ociImageLayout?: OciImageLayoutService;
   readonly yaraMatches?: YaraMatchesService;
@@ -455,6 +458,9 @@ const modules = {
   ),
   nugetNupkg: service(
     ({ options }) => options.nugetNupkg ?? createNugetNupkgService(),
+  ),
+  squirrelPackage: service(
+    ({ options }) => options.squirrelPackage ?? createSquirrelPackageService(),
   ),
   vsixPackage: service(
     ({ options }) => options.vsixPackage ?? createVsixPackageService(),
