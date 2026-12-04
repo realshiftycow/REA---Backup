@@ -52,6 +52,7 @@ import { hasEspNvsHeader } from "./firmware/espNvsParser.js";
 import { arArchiveKind } from "./arFormat.js";
 import { hasDebPackageHeader } from "./deb/debPackage.js";
 import { observePythonBytecodePrefix } from "./python/pythonBytecodeIdentity.js";
+import { hasPerfDataMagic } from "./perfData/perfDataFormat.js";
 import { hasEvtxHeader } from "./evtxArchive/evtxArchiveFormat.js";
 import { hasSqliteHeader } from "./sqliteFormat.js";
 import { recognizeTarPrefix, tarHeaderRefusal } from "./tarFormat.js";
@@ -132,6 +133,7 @@ export const STANDALONE_ARTIFACT_FORMATS = [
   "evtx",
   "sqlite",
   "windows-shortcut",
+  "perf-data",
   "python-pyc",
   "devicetree",
   "esp-nvs",
@@ -374,6 +376,7 @@ export const ARTIFACT_FORMAT_RECOGNIZERS: readonly ArtifactFormatRecognizer[] =
     when("evtx", hasEvtxHeader),
     when("sqlite", hasSqliteHeader),
     when("windows-shortcut", hasWindowsShortcutHeader),
+    when("perf-data", hasPerfDataMagic),
     when("deb", hasDebPackageHeader),
     when("ar", (prefix) => arArchiveKind(prefix) !== undefined),
     ({ prefix, fileSize }) =>
